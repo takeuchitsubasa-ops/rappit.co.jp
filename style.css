@@ -192,3 +192,63 @@ h1,h2,h3{margin:0;font-weight:800;line-height:1.3}
 @media(max-width:900px){.hero h1{font-size:8.3vw}}
 /* 個人情報の取り扱い */
 .policy{max-width:46em}.policy h2{font-size:20px;margin-top:34px}.policy p{margin-top:12px}.policy ul{margin:10px 0 0;padding-left:1.4em}.policy a{text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}.policy .date{margin-top:30px;font-size:14px;color:var(--mute)}
+
+/* 12/3 見直し：色・書体・ロゴは今のまま。決めていなかった所だけを決める */
+
+/* 文字：意味のまとまりで折る／本文に字間／マイナスの字間をやめる */
+w-b{display:inline-block}
+body{letter-spacing:.04em;line-break:strict}
+p{text-wrap:pretty}
+h1,h2,h3{letter-spacing:0;text-wrap:balance}
+.hero h1,.ttl h2{letter-spacing:0}
+
+/* 太さ：極太は最初の一言だけ。見出しは700、白地・黒地の本文は400（赤地の上の文は読みやすさのため700のまま） */
+h2,h3,.btn,.nav,.pts b,.case b,.case small,.tools li,.q small,.q li b,.hon b,.why small,.why b,.why em,.pf .role,.pf .name,.tl b,.tbl dt,.ct .mail,.card .top p,.nums b,.hph figcaption{font-weight:700}
+.sub,.card .body>p,.pts span,.case span,.why span,.pf .txt,.tl li,.q li,.hon p,.doc p,.nums span,.pf .name small{font-weight:400}
+
+/* 傾き：最初の一言と最後の相談だけに残す */
+.ttl h2,.doc h2,.why li:before{transform:none}
+
+/* 余白：話の変わり目は大きく、続きの話は小さく */
+#why{padding:clamp(72px,10vw,128px) 0 clamp(56px,7vw,88px)}
+#trust{padding:clamp(48px,6vw,72px) 0}
+#service{padding:clamp(72px,10vw,128px) 0}
+#profile{padding:clamp(72px,10vw,120px) 0}
+#company{padding:clamp(40px,5vw,64px) 0}
+
+/* 4つの理由：同じ箱4つをやめて、番号＋言い切り＋説明を1行ずつ */
+.why{display:block;margin-top:40px;border-top:var(--bd)}
+.why li{border:0;border-bottom:var(--bd);border-radius:0;box-shadow:none;background:none;padding:28px 0 32px;display:grid;grid-template-columns:96px minmax(0,5fr) minmax(0,6fr);column-gap:32px;align-items:start}
+.why li:before{position:static;grid-column:1;grid-row:1 / span 2;font-size:64px;font-weight:800;line-height:1}
+.why small{grid-column:2;grid-row:1}
+.why b{grid-column:2;grid-row:2;padding-right:0;font-size:clamp(24px,3.2vw,36px);margin-top:4px}
+.why em{grid-column:3;grid-row:1;margin-top:0;background:none;color:var(--ink);padding:0;border-radius:0;font-size:17px;line-height:1.6}
+.why span{grid-column:3;grid-row:2;margin-top:8px}
+@media(max-width:820px){
+  .why li{grid-template-columns:48px minmax(0,1fr);column-gap:12px;padding:24px 0}
+  .why li:before{font-size:32px;grid-row:1 / span 4;padding-top:4px}
+  .why small,.why b,.why em,.why span{grid-column:2;grid-row:auto}
+  .why em{margin-top:12px}
+}
+
+/* 不安への答え：箱をやめて線で分ける。箱は「正直に言うと」の1つだけ */
+.tr{gap:32px 48px;margin-top:32px}
+.q{border:0;border-top:var(--bd);border-radius:0;background:none;padding:20px 0 0}
+.q ul{border-top:1px solid rgba(17,17,17,.25)}
+.q li{border-bottom:1px solid rgba(17,17,17,.25);padding:12px 0}
+.hon{margin-top:40px;border-radius:12px;padding:24px clamp(20px,3vw,32px)}
+
+/* サービス：箱の中の箱をやめる。数字を大きく */
+.pts{gap:0 32px;margin-top:28px}
+.pts li{border:0;border-top:2px solid var(--ink);border-radius:0;padding:16px 0 0}
+@media(max-width:820px){.pts{gap:24px}}
+.case{margin-top:36px;gap:28px 32px}
+.case div{background:none;border-radius:0;padding:0}
+.case b{font-size:clamp(20px,2.4vw,24px);line-height:1.3}
+.case b u{font-size:1.7em;letter-spacing:0;margin:0 .04em}
+.tlb{margin-top:32px;font-size:12px;color:var(--mute);font-weight:700}
+.tools{margin-top:4px;gap:0}
+.tools li{border:0;border-radius:0;padding:0;font-size:15px}
+.tools li:not(:last-child):after{content:"／";margin:0 .5em;color:var(--mute);font-weight:400}
+.why span,.pts span,.case span{color:#3D3935}
+.act{margin-top:32px}
