@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>イマドキAI｜マーケ会社の業務を、AIで効率化</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&family=Yusei+Magic&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111111;--hot:#0A8F5B;--yl:#FFE600;--bg:#FFFFFF;--pale:#EAF7F0;--mute:#55504A;
+--font:"LINE Seed JP","Hiragino Sans","Noto Sans JP",sans-serif;--b:2.5px solid var(--ink)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.8;font-weight:400;-webkit-font-smoothing:antialiased;padding-bottom:84px;overflow-x:clip}
+html{overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+ul,ol{list-style:none}
+.wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:0 22px}
+.nw{white-space:nowrap}
+.hand{font-family:"Yusei Magic","LINE Seed JP",sans-serif;font-size:15px;line-height:1.5}
+i{font-style:normal}
+
+/* 最初の画面 */
+.hero{position:relative;background:var(--hot);color:#fff;padding:0 0 0;overflow:hidden;
+ background-image:repeating-linear-gradient(115deg,transparent 0 46px,rgba(255,255,255,.07) 46px 50px)}
+.bg18{position:absolute;right:-6vw;top:36px;font-weight:800;font-size:68vw;line-height:.8;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.28);transform:skewX(-10deg);pointer-events:none}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.top b{font-weight:800;font-size:15px;display:flex;align-items:center;gap:8px}
+.top b img{height:38px;width:auto;display:block}
+.top b span{white-space:nowrap;line-height:1.2}
+.top b small{display:block;font-size:10px;font-weight:700}
+.top a{font-size:13px;font-weight:800;text-decoration:none;color:var(--ink);background:var(--yl);border:2px solid var(--ink);border-radius:6px;padding:5px 14px;box-shadow:3px 3px 0 var(--ink)}
+.hero .g{display:grid;gap:30px;padding-top:14px}
+.tag{display:inline-block;font-size:13px;font-weight:800;color:#fff;background:var(--ink);border-radius:4px;padding:4px 12px;transform:rotate(-2deg)}
+h1{margin-top:18px;font-size:clamp(42px,12.2vw,92px);line-height:1.14;font-weight:800;letter-spacing:-.02em;transform:skewX(-7deg) rotate(-2deg);transform-origin:left center}
+h1 em{font-style:normal;color:var(--ink);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath d='M3 14 L196 8 L198 30 L6 36 Z M0 24 L192 18' fill='%23FFE600' stroke='%23FFE600' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E") center 60%/100% 78% no-repeat;padding:0 .1em}
+.lead{margin-top:20px;font-size:16px;line-height:1.85;font-weight:700}
+.stats{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:#fff;color:var(--ink);border:var(--b);border-radius:6px;box-shadow:5px 5px 0 var(--ink);padding:14px 12px 12px;transform:rotate(-1.5deg)}
+.stat+.stat{transform:rotate(1.5deg);background:var(--yl)}
+.stat small{display:block;font-size:12px;font-weight:700;line-height:1.5}
+.stat .v{display:flex;align-items:baseline;gap:3px;white-space:nowrap;margin-top:4px;font-weight:800;line-height:1.1;color:var(--hot)}
+.stat+.stat .v{color:var(--ink)}
+.stat .v i{display:inline-block;transform:skewX(-10deg);font-size:clamp(36px,11vw,50px);letter-spacing:-.03em}
+.stat .v b{font-size:15px}
+.hero .hand{margin-top:14px;transform:rotate(-1.5deg);color:#fff}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;height:66px;margin-top:20px;border:var(--b);border-radius:10px;background:var(--yl);color:var(--ink);font-weight:800;font-size:20px;text-decoration:none;box-shadow:6px 6px 0 var(--ink);transform:skewX(-6deg)}
+.btn:after{content:"→"}
+.btn:active{transform:skewX(-6deg) translate(4px,4px);box-shadow:2px 2px 0 var(--ink)}
+.free{display:block;margin-top:14px;text-align:center;font-size:13px;font-weight:700}
+.phw{position:relative;margin:26px 14px 0}
+.phw:before{content:"";position:absolute;inset:0 0 52px 0;border-radius:6px;background:var(--ink);transform:rotate(-5deg)}
+.phw:after{content:"";position:absolute;left:50%;top:-14px;width:110px;height:30px;margin-left:-55px;background:var(--yl);border:2px solid var(--ink);transform:rotate(-5deg);z-index:2}
+.seal{position:absolute;right:-18px;top:-30px;z-index:3;width:112px;height:112px;background:var(--yl);color:var(--ink);display:grid;place-items:center;text-align:center;font-weight:800;line-height:1;transform:rotate(10deg);clip-path:polygon(50.0% 0.0%,59.3% 9.1%,71.7% 5.0%,76.2% 17.2%,89.1% 18.8%,87.8% 31.8%,98.7% 38.9%,92.0% 50.0%,98.7% 61.1%,87.8% 68.2%,89.1% 81.2%,76.2% 82.8%,71.7% 95.0%,59.3% 90.9%,50.0% 100.0%,40.7% 90.9%,28.3% 95.0%,23.8% 82.8%,10.9% 81.2%,12.2% 68.2%,1.3% 61.1%,8.0% 50.0%,1.3% 38.9%,12.2% 31.8%,10.9% 18.8%,23.8% 17.2%,28.3% 5.0%,40.7% 9.1%)}
+.seal i{font-size:40px;letter-spacing:-.03em}
+.seal small{display:block;font-size:11px;margin-top:2px}
+.ph{position:relative;background:#fff;color:var(--ink);border:var(--b);border-radius:4px;padding:10px 10px 56px;transform:rotate(2.5deg);box-shadow:8px 8px 0 var(--ink)}
+.ph img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center 22%}
+.ph figcaption{position:absolute;left:14px;bottom:8px;line-height:1.4}
+.ph figcaption small{display:block;font-size:11px;color:var(--mute);font-weight:700}
+.ph figcaption b{font-size:17px;font-weight:800}
+.phw .hand{position:relative;margin-top:22px;text-align:right;transform:rotate(-3deg);font-size:17px}
+.ticks{position:relative;margin-top:40px;height:150px}
+.tick{position:absolute;left:-4%;width:108%;overflow:hidden;white-space:nowrap;border-top:var(--b);border-bottom:var(--b);padding:12px 0}
+.tick.a{top:14px;background:var(--yl);color:var(--ink);transform:rotate(-3deg);z-index:2}
+.tick.b{top:66px;background:var(--ink);color:#fff;transform:rotate(2.5deg)}
+.tick div{display:inline-block;animation:tk 22s linear infinite}
+.tick.b div{animation-direction:reverse;animation-duration:30s}
+.tick span{display:inline-block;font-weight:800;font-size:18px;margin-right:34px;transform:skewX(-8deg)}
+.tick span:before{content:"↗";color:var(--hot);margin-right:8px}
+.tick.b span:before{content:"●";color:var(--yl);font-size:10px;vertical-align:middle}
+@keyframes tk{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.tick div{animation:none}}
+
+/* 章 */
+.sec{position:relative;padding:72px 0}
+.sec.cut{clip-path:polygon(0 30px,100% 0,100% 100%,0 100%);margin-top:-30px;padding-top:96px}
+.sec.y{background:var(--yl)}
+.sec.h{background:var(--hot);color:#fff;background-image:repeating-linear-gradient(115deg,transparent 0 46px,rgba(255,255,255,.07) 46px 50px)}
+.sec.p{background:var(--pale)}
+.en{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;letter-spacing:.12em;color:var(--ink);background:var(--yl);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:2px 10px;transform:rotate(-2deg)}
+.sec.y .en{background:#fff}
+.en i{color:var(--hot)}
+h2{margin-top:16px;font-size:clamp(30px,8.6vw,54px);line-height:1.28;font-weight:800;letter-spacing:-.01em;transform:skewX(-6deg);transform-origin:left}
+h2 u{text-decoration:none;background:linear-gradient(transparent 62%,var(--yl) 62%)}
+.sec.y h2 u{background:linear-gradient(transparent 62%,#fff 62%)}
+.sec.h h2 u{color:var(--ink);background:var(--yl);padding:0 .12em}
+.sub{margin-top:14px;font-size:15px;font-weight:700}
+
+.box{background:#fff;color:var(--ink);border:var(--b);border-radius:6px;box-shadow:5px 5px 0 var(--ink)}
+/* 困りごと */
+.wor{margin-top:28px;display:grid;gap:12px}
+.wor li{display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:start;padding:15px 16px;font-weight:700;line-height:1.7}
+.wor li:nth-child(odd){transform:rotate(-.8deg)}.wor li:nth-child(even){transform:rotate(.8deg)}
+.wor li:before{content:"";width:22px;height:22px;margin-top:3px;border-radius:4px;background:var(--hot) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6 11.3l3.3 3.2L16 8' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/22px no-repeat}
+.ans{margin-top:30px;background:var(--ink);color:#fff;border-radius:6px;padding:22px 20px;font-size:22px;line-height:1.5;font-weight:800;transform:rotate(-1.5deg) skewX(-4deg);box-shadow:7px 7px 0 var(--hot)}
+.ans u{text-decoration:none;color:var(--yl)}
+
+/* 理由 */
+
+/* 理由 */
+.pr{margin-top:30px;display:grid;gap:26px}
+.pr li{overflow:hidden;padding:0 0 20px}
+.pr .hd{padding:16px 18px 22px}
+.pr .hd .r{display:flex;align-items:center;gap:12px}
+.pr .hd .r small{font-size:17px;font-weight:800;background:var(--ink);color:#fff;padding:0 10px;transform:skewX(-8deg)}
+.pr .no{flex:none;font-weight:800;font-size:54px;line-height:1;letter-spacing:-.05em;color:var(--hot);transform:skewX(-10deg)}
+.pr .tr{margin-top:10px;font-size:clamp(26px,7.4vw,32px);font-weight:800;line-height:1.4;letter-spacing:-.01em}
+.pr .tr span{background:linear-gradient(transparent 55%,var(--yl) 55%);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 .08em}
+.pr h3{position:relative;background:var(--ink);color:#fff;padding:26px 18px 16px;font-size:21px;line-height:1.4;font-weight:800}
+.pr h3 em{position:absolute;left:18px;top:-13px;font-style:normal;font-size:14px;line-height:1.7;color:var(--ink);background:var(--yl);border:2px solid var(--ink);padding:0 12px;transform:rotate(-3deg)}
+.pr h3 em:after{content:" ↓"}
+.pr .desc{padding:16px 18px 0;font-size:16px;line-height:1.85}
+.pr .desc+.desc{padding-top:10px}
+.pr .desc b{font-weight:800;background:linear-gradient(transparent 62%,var(--yl) 62%)}
+.pr .rec{margin:18px 18px 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pr .rec div{border:2px solid var(--ink);border-radius:4px;background:var(--pale);padding:10px 12px;line-height:1.3}
+.pr .rec small{display:block;font-size:12px;font-weight:800}
+.pr .rec b{font-size:14px;font-weight:800;white-space:nowrap}
+.pr .rec i{display:inline-block;font-size:34px;letter-spacing:-.03em;color:var(--hot);transform:skewX(-10deg);margin:0 2px}
+/* 変わること・進め方 */
+.flow{margin-top:28px;display:grid;gap:14px}
+.flow li{padding:18px 18px 16px}
+.flow li>i{display:inline-block;font-weight:800;font-size:13px;letter-spacing:.06em;background:var(--hot);color:#fff;padding:1px 10px;transform:skewX(-10deg)}
+.flow h3{margin-top:8px;font-size:20px;line-height:1.45;font-weight:800}
+.flow p{margin-top:6px;font-size:15px}
+.flow .q{margin-top:10px;font-size:14px;font-weight:800;color:var(--mute)}
+.flow .q+h3{margin-top:2px}
+.flow h3 u{text-decoration:none;background:linear-gradient(transparent 60%,var(--yl) 60%)}
+.fx{margin-top:14px}
+.fx li{display:flex;align-items:baseline;gap:10px;border-top:2px solid var(--ink);padding:9px 0 7px;font-size:15px;font-weight:800;line-height:1.5}
+.fx b{flex:none;font-size:30px;line-height:1.1;letter-spacing:-.02em;color:var(--hot);transform:skewX(-10deg);white-space:nowrap}
+.hon{margin-top:22px;border:2.5px dashed var(--ink);border-radius:6px;background:var(--pale);padding:20px 18px 16px;position:relative}
+.hon b{position:absolute;left:14px;top:-14px;background:var(--ink);color:#fff;font-size:14px;font-weight:800;padding:2px 12px;transform:rotate(-2deg)}
+.hon p{font-size:15px;font-weight:700;line-height:1.8}
+.hon .big{font-size:19px;font-weight:800;line-height:1.6;margin-bottom:8px}
+.hon .big i{font-family:"Yusei Magic","LINE Seed JP",sans-serif;font-style:normal;font-size:24px;color:var(--hot);display:inline-block;transform:rotate(-8deg);margin-left:4px}
+.hand.nt{margin-top:14px;font-size:16px;transform:rotate(-1.5deg);transform-origin:left}
+.hand.nt.r{text-align:right;transform-origin:right;margin-top:18px}
+.hand.nt.c{text-align:center;transform-origin:center}
+.hand.nt.in{padding:0 18px}
+
+/* 頼めること */
+.rg{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rg li{padding:14px 14px 12px}
+.rg h3{font-size:16px;font-weight:800;line-height:1.4}
+.rg p{margin-top:4px;font-size:13px;line-height:1.65}
+
+/* 実績 */
+.grp{margin-top:44px;background:var(--ink);color:#fff;padding:16px 18px;border-radius:6px;transform:rotate(-1deg)}
+.grp span{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--yl)}
+.grp h3{font-size:24px;line-height:1.4;font-weight:800;transform:skewX(-6deg);transform-origin:left}
+.grp p{margin-top:4px;font-size:14px}
+.rs{margin-top:30px;font-size:20px;font-weight:800;line-height:1.4;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rs span{font-size:12px;background:var(--hot);color:#fff;padding:2px 10px;transform:skewX(-10deg)}
+.res{margin-top:14px;display:grid;gap:14px}
+.card{padding:18px 18px 16px}
+.card:nth-child(odd){transform:rotate(-.8deg)}.card:nth-child(even){transform:rotate(.8deg)}
+.card.hi{background:var(--yl)}
+.card .k{font-size:12px;font-weight:800;color:#fff;background:var(--ink);border-radius:4px;padding:2px 10px;display:inline-block}
+.card .v{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-top:8px;font-weight:800;line-height:1.15}
+.card .v small{font-size:14px;font-weight:700}
+.card .v .nu{display:inline-flex;align-items:baseline;gap:3px;white-space:nowrap;color:var(--hot)}
+.card.hi .nu{color:var(--ink)}
+.card .v i{display:inline-block;transform:skewX(-10deg);font-size:clamp(46px,14vw,64px);letter-spacing:-.03em}
+.card .v b{font-size:17px}
+.card p{margin-top:6px;font-size:14px;line-height:1.7}
+.ig{margin-top:18px}
+.ig a{display:block;border:var(--b);border-radius:6px;overflow:hidden;box-shadow:5px 5px 0 var(--ink);transform:rotate(1deg);max-width:420px}
+.ig figcaption{margin-top:12px;font-size:13px;font-weight:700}
+.igl{margin-top:12px;display:grid;gap:10px}
+.igl a{display:block;text-decoration:none;font-size:14px;font-weight:700;padding:12px 14px}
+.igl a:after{content:" →"}
+.igl b{color:var(--hot)}
+
+/* 制作物 */
+.mw{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mw a{display:block;text-decoration:none;overflow:hidden}
+.mw img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;border-bottom:var(--b)}
+.mw figcaption{padding:10px 12px 12px;line-height:1.4}
+.mw .t{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:var(--ink);border-radius:4px;padding:1px 8px}
+.mw b{display:block;margin-top:6px;font-size:15px;font-weight:800}
+.mw figcaption i{display:block;margin-top:4px;font-size:12px;font-weight:800;color:var(--hot)}
+@media(min-width:860px){.mw{grid-template-columns:repeat(3,1fr)}}
+/* 自己紹介 */
+.me{margin-top:28px;display:grid;gap:26px}
+.me .pic{border:var(--b);border-radius:4px;background:#fff;padding:8px;box-shadow:7px 7px 0 var(--ink);transform:rotate(-2.5deg);max-width:300px}
+.me .pic img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center 22%}
+.nm{font-size:30px;font-weight:800;line-height:1.3}
+.nm small{display:block;font-size:13px;font-weight:700}
+.sch{display:inline-block;margin-top:8px;font-size:14px;font-weight:800;background:var(--ink);color:#fff;padding:1px 12px;transform:skewX(-8deg)}
+.tx{margin-top:14px;font-size:15px;line-height:1.9;font-weight:700}
+.tl{margin-top:18px;display:grid;gap:10px}
+.tl div{display:grid;grid-template-columns:74px 1fr;gap:12px;align-items:center;padding:10px 14px}
+.tl dt{font-weight:800;font-size:34px;line-height:1;color:var(--hot);transform:skewX(-10deg)}
+.tl dt small{font-size:14px;color:var(--ink)}
+.tl dd{font-weight:700;font-size:15px;line-height:1.5}
+
+/* 質問 */
+.faq{margin-top:26px;display:grid;gap:10px}
+.faq details{padding:0}
+.faq summary{cursor:pointer;list-style:none;padding:15px 44px 15px 16px;font-weight:800;line-height:1.6;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:before{content:"Q.";color:var(--hot);margin-right:6px}
+.faq summary:after{content:"+";position:absolute;right:16px;top:10px;font-size:24px;font-weight:800}
+.faq details[open] summary:after{content:"−"}
+.faq p{padding:0 16px 16px;font-size:15px}
+
+.mq{background:var(--ink);color:var(--yl);overflow:hidden;white-space:nowrap;padding:10px 0;border-top:var(--b);border-bottom:var(--b)}
+.mq div{display:inline-block;animation:tk 18s linear infinite}
+.mq span{display:inline-block;font-weight:800;font-size:clamp(34px,10vw,64px);line-height:1.2;margin-right:40px;transform:skewX(-8deg)}
+@media(prefers-reduced-motion:reduce){.mq div{animation:none}}
+.last{background:var(--hot);color:#fff;padding:64px 0 72px;text-align:center;background-image:repeating-linear-gradient(115deg,transparent 0 46px,rgba(255,255,255,.07) 46px 50px)}
+.last h2{transform-origin:center}
+.last p{margin-top:12px;font-weight:700;font-size:15px}
+.last .btn{max-width:420px;margin-left:auto;margin-right:auto;margin-top:24px}
+.also{margin-top:26px!important;font-size:14px!important}
+.corp{margin-top:20px;border-top:var(--b)}
+.corp div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:12px 4px;border-bottom:1.5px solid var(--ink);font-size:15px}
+.corp dt{font-weight:800}
+footer{padding:24px 0;text-align:center;font-size:12px;color:var(--mute)}
+.sticky{position:fixed;left:14px;right:14px;bottom:12px;z-index:50;margin:0;height:54px;font-size:17px}
+@supports (animation-timeline:scroll()){.sticky{animation:st linear both;animation-timeline:scroll(root);animation-range:520px 700px}}
+@keyframes st{from{opacity:0;visibility:hidden;translate:0 80px}to{opacity:1;visibility:visible;translate:0 0}}
+
+@media(min-width:860px){
+ body{padding-bottom:0}
+ .sticky{left:auto;right:28px;bottom:24px;width:260px}
+ .bg18{font-size:520px;right:-20px;top:40px}
+ .hero .g{grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;padding-top:30px}
+ .lead{font-size:19px}
+ .hero .btn{max-width:380px}
+ .free{text-align:left;padding-left:120px}
+ .seal{width:140px;height:140px}.seal i{font-size:54px}
+ .ph img{aspect-ratio:4/4.6;object-position:center 12%}
+ .ticks{margin-top:70px;height:180px}
+ .sec{padding:104px 0}.sec.cut{padding-top:140px;clip-path:polygon(0 60px,100% 0,100% 100%,0 100%);margin-top:-60px}
+ .wor,.pr,.flow,.res{grid-template-columns:1fr 1fr}
+ .flow.five{grid-template-columns:repeat(5,1fr)}
+ .flow.t3{grid-template-columns:repeat(3,1fr)}
+ .rg{grid-template-columns:repeat(3,1fr)}
+ .res.three{grid-template-columns:repeat(3,1fr)}
+ .me{grid-template-columns:320px 1fr;gap:48px;align-items:start}
+ .igl{grid-template-columns:1fr 1fr}
+ .faq{grid-template-columns:1fr 1fr;align-items:start}
+}
+</style>
+<link rel="canonical" href="https://rappit.co.jp/imadoki-ai-marke/">
+<link rel="icon" href="../favicon.png">
+<!-- Google タグ（GA4・RAPPIT） -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WGKH6LDX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
+</head>
+<body>
+
+<header class="hero">
+ <div class="bg18" aria-hidden="true">18</div>
+ <div class="wrap">
+  <div class="top"><b><img src="logo.png" alt="イマドキAI"><span><small>マーケ会社向け</small></span></b><a href="#talk">無料で相談</a></div>
+  <div class="g">
+   <div>
+    <span class="tag">株式会社RAPPIT 代表・竹内 翼</span>
+    <h1><span class="nw">マーケ会社の</span><br><span class="nw">業務を、</span><br><span class="nw"><em>AI</em>で効率化。</span></h1>
+    <p class="lead">18歳の社長が、自分のマーケ業務で<br>使っているAIの仕組みを、御社に入れます。</p>
+    <div class="stats">
+     <div class="stat"><small>AIの導入で<br>減らした外注費</small><div class="v"><i>6,000</i><b>万円</b></div></div>
+     <div class="stat"><small>AIで作る<br>動画1本</small><div class="v"><b>最短</b><i>23</i><b>分</b></div></div>
+    </div>
+    <p class="hand">↑ 左は、150人規模の会社で1年に減らした金額です</p>
+    <a class="btn" href="#talk">相談する</a>
+    <small class="free">無料・オンラインでも対面でも</small>
+   </div>
+   <div class="phw"><div class="seal"><div><i>18</i><small>歳の社長</small></div></div>
+    <figure class="ph"><img src="profile.jpg" width="800" height="1000" alt="竹内 翼の写真"><figcaption><small>株式会社RAPPIT 代表・18歳</small><b>竹内 翼</b></figcaption></figure>
+    <p class="hand">↑ 本当に18歳です</p></div>
+  </div>
+ </div>
+ <div class="ticks" aria-hidden="true">
+  <div class="tick a"><div><span>外注費を 年間約6,000万円削減</span><span>動画1本 最短23分</span><span>HPの更新 2か月で255件</span><span>外注費を 年間約6,000万円削減</span><span>動画1本 最短23分</span><span>HPの更新 2か月で255件</span></div></div>
+  <div class="tick b"><div><span>動画編集を自動化</span><span>記事作成を自動化</span><span>LP制作を自動化</span><span>Instagram 2か月で2.8万人</span><span>動画編集を自動化</span><span>記事作成を自動化</span><span>LP制作を自動化</span><span>Instagram 2か月で2.8万人</span></div></div>
+ </div>
+</header>
+
+<section class="sec"><div class="wrap">
+ <p class="en">PROBLEM</p>
+ <h2><span class="nw">こんなお悩みは、</span><span class="nw"><u>ありませんか</u></span></h2>
+ <ul class="wor">
+  <li class="box">制作が追いつかず、受けられる案件を増やせない</li>
+  <li class="box">外注費がかさんで、利益が残らない</li>
+  <li class="box">担当者によって、仕上がりにばらつきが出る</li>
+  <li class="box">AIを入れたいが、どの業務から始めればいいか分からない</li>
+  <li class="box">社内に、AIに詳しい人がいない</li>
+ </ul>
+ <p class="ans">僕が自分のマーケ業務で使っている<u>AIの仕組みを</u>、御社に入れます。</p>
+ <p class="hand nt r">↑ 18歳ですが、本気です</p>
+</div></section>
+
+<section class="sec y cut"><div class="wrap">
+ <p class="en"><i>01</i>WHY</p>
+ <h2><span class="nw">マーケ会社のAI活用を、</span><span class="nw">僕に任せる</span><span class="nw"><u>4つの理由</u></span></h2>
+ <ol class="pr"><li class="box"><div class="hd"><div class="r"><i class="no">01</i><small>僕は、</small></div><p class="tr"><span>自分でもマーケを<i class="nw">請け負っている</i></span></p></div><h3><em>だから</em>マーケ会社の業務が、<span class="nw">説明なしで分かる</span></h3><p class="desc">SNS運用、LP制作、SEO、動画作成などを、自分で請け負っています。</p><p class="desc">企画、制作、投稿、数字の確認のどこに時間がかかるかを、自分の仕事で知っています。<b>業務の説明から始める必要がありません。</b></p></li><li class="box"><div class="hd"><div class="r"><i class="no">02</i><small>僕は、</small></div><p class="tr"><span>自分の制作を<i class="nw">AIで自動化している</i></span></p></div><h3><em>だから</em>実際に動いている仕組みを、<span class="nw">御社に入れる</span></h3><p class="desc">動画編集、記事作成、LP制作などの作業を、AIで自動化しています。</p><p class="desc">どれも、僕が毎日の仕事で使っている仕組みです。<b>御社の業務に合わせて組み直して入れます。</b></p><div class="rec"><div><small>動画1本</small><b>最短<i>23</i>分</b></div><div><small>HPの更新</small><b>2か月で<i>255</i>件</b></div></div></li><li class="box"><div class="hd"><div class="r"><i class="no">03</i><small>僕は、</small></div><p class="tr"><span>新しいAIを<i class="nw">毎日試している</i></span></p></div><h3><em>だから</em>今いちばん使える<span class="nw">方法で組む</span></h3><p class="desc">AIの道具は、数か月で入れ替わります。</p><p class="desc">新しいAIが出たら、まず自分の仕事で試して、<b>使えた物だけを御社に入れます。</b></p></li><li class="box"><div class="hd"><div class="r"><i class="no">04</i><small>僕は、</small></div><p class="tr"><span>入れて終わりにしない</span></p></div><h3><em>だから</em>社員の方が、<span class="nw">自分で使えるようになる</span></h3><p class="desc">仕組みを入れた後、社員の方に使い方をお伝えします。</p><p class="desc"><b>僕がいなくても、社員の方が自分で使い続けられる形にします。</b></p></li></ol>
+</div></section>
+
+<section class="sec"><div class="wrap">
+ <p class="en"><i>02</i>TRUST</p>
+ <h2><span class="nw">「18歳で、</span><span class="nw"><u>ちゃんとできるの？」</u></span></h2>
+ <p class="sub">そう思われる方へ、2つの不安にお答えします。</p>
+ <ol class="flow">
+  <li class="box"><i>不安 1</i><p class="q">ちゃんとサポートしてもらえるのか？</p><h3><u>最後まで、<span class="nw">しっかりサポートします</span></u></h3><ul class="fx"><li><b>1年以上</b><span>続けてご契約いただいている会社があります</span></li><li><b>すぐに</b><span>ご連絡には返信します</span></li><li><b>オフィスにも</b><span>必要に応じてお伺いします</span></li></ul></li>
+  <li class="box"><i>不安 2</i><p class="q">会社の仕事が分かるのか？</p><h3><u>13歳から、<span class="nw">自分で事業をしてきました</span></u></h3><ul class="fx"><li><b>13歳</b><span>で起業</span></li><li><b>16歳</b><span>で事業を譲渡</span></li><li><b>150人</b><span>規模の会社のマーケを代行中</span></li></ul></li>
+ </ol>
+ <div class="hon"><b>正直に言うと</b><p class="big">社会人としての経験は浅いです。<br>ビジネスマナーは、<span class="nw">期待しないでください。<i>笑</i></span></p><p>そのぶん、成果とサポートに力を入れます。</p></div>
+</div></section>
+
+<section class="sec h cut"><div class="wrap">
+ <p class="en"><i>03</i>SERVICE</p>
+ <h2><u>効率化できる業務</u></h2>
+ <ul class="rg"><li class="box"><h3>SNS運用</h3><p>投稿の企画、作成、数字の確認を、AIが進める形にします。</p></li><li class="box"><h3>動画編集</h3><p>SNSやホームページで使う動画の編集を、AIが進める形にします。</p></li><li class="box"><h3>記事作成</h3><p>SEOの記事やインタビュー記事を、AIと作れるようにします。</p></li><li class="box"><h3>LP・HPの制作</h3><p>LPとホームページを、社内でAIと作れるようにします。</p></li><li class="box"><h3>資料の作成</h3><p>提案や報告の資料を、AIと作れるようにします。</p></li><li class="box"><h3>毎日の事務</h3><p>メールの返信、日程調整、議事録の作成を、AIが進める形にします。</p></li></ul>
+ <p class="sub">ここに無い業務も、ご相談ください。</p>
+</div></section>
+
+<section class="sec"><div class="wrap">
+ <p class="en"><i>04</i>WORKS</p>
+ <h2><span class="nw">AIで作った</span><span class="nw"><u>制作物</u></span></h2>
+ <p class="sub">どれも、僕がAIと作った実物です。画像を押すと、実物を見られます。</p>
+ <div class="mw">
+  <figure><a class="box" href="https://youtu.be/rR0sxktb3mI" target="_blank" rel="noopener"><img src="made-yt.jpg" alt="YouTubeの動画の実物" loading="lazy"><figcaption><span class="t">動画編集</span><b>YouTubeの動画</b><i>動画を見る ↗</i></figcaption></a></figure>
+  <figure><a class="box" href="https://note.com/addness" target="_blank" rel="noopener"><img src="made-note.jpg" alt="導入事例の記事の実物" loading="lazy"><figcaption><span class="t">記事作成</span><b>導入事例の記事</b><i>記事を読む ↗</i></figcaption></a></figure>
+  <figure><a class="box" href="../imadoki-marke/" target="_blank" rel="noopener"><img src="made-lp.jpg" alt="マーケのサービスのLPの実物" loading="lazy"><figcaption><span class="t">LP・HPの制作</span><b>マーケのサービスのLP</b><i>ページを見る ↗</i></figcaption></a></figure>
+  <figure><a class="box" href="https://hp.addness.com/ja/resources" target="_blank" rel="noopener"><img src="made-shiryo.jpg" alt="サービスの紹介資料の実物" loading="lazy"><figcaption><span class="t">資料の作成</span><b>サービスの紹介資料</b><i>資料を見る ↗</i></figcaption></a></figure>
+  <figure><a class="box" href="https://x.com/AddnessOS" target="_blank" rel="noopener"><img src="made-x.jpg" alt="Xの運用の実物" loading="lazy"><figcaption><span class="t">SNS運用</span><b>Xの運用</b><i>アカウントを見る ↗</i></figcaption></a></figure>
+  <figure><a class="box" href="https://www.instagram.com/tsubasabiz/" target="_blank" rel="noopener"><img src="made-sns.jpg" alt="Instagramの運用の実物" loading="lazy"><figcaption><span class="t">SNS運用</span><b>Instagramの運用</b><i>アカウントを見る ↗</i></figcaption></a></figure>
+ </div>
+ <p class="sub">動画は、作り始めてから書き出すまでが、1本あたり23分から約2時間46分でした（10月に作った3本の記録）。HPは、直近2か月で255件の更新を重ねています。</p>
+</div></section>
+
+<section class="sec p cut"><div class="wrap">
+ <p class="en"><i>05</i>POINT</p>
+ <h2><span class="nw">入れると、</span><span class="nw"><u>ここが変わります</u></span></h2>
+ <ol class="flow">
+  <li class="box"><i>POINT 1</i><h3>受けられる案件を増やせる</h3><p>制作にかかる時間が減るので、同じ人数で、より多くのクライアントを担当できます。空いた時間は、営業活動にも使えます。</p></li>
+  <li class="box"><i>POINT 2</i><h3>外注費が減る</h3><p>外に頼んでいた制作を、社内でAIと作れるようにします。150人規模の会社では、年間約6,000万円の外注費を減らしました。</p></li>
+ </ol>
+</div></section>
+
+<section class="sec"><div class="wrap">
+ <p class="en"><i>06</i>RESULTS</p>
+ <h2><u>実績</u></h2>
+ <div class="res three">
+  <div class="card box hi"><span class="k">150人規模の会社</span><div class="v"><small>年間 約</small><span class="nu"><i>6,000</i><b>万円</b></span></div><p>AIを導入して、減らした外注費。</p></div>
+  <div class="card box"><span class="k">自分の制作</span><div class="v"><small>動画1本 最短</small><span class="nu"><i>23</i><b>分</b></span></div><p>動画編集、記事作成、LP制作を、AIで自動化しています。</p></div>
+  <div class="card box"><span class="k">自分のInstagram</span><div class="v"><small>2か月で</small><span class="nu"><i>2.8</i><b>万人</b></span></div><p>100万再生を超えた動画が、5本あります。</p></div>
+ </div>
+</div></section>
+
+<section class="sec y cut"><div class="wrap">
+ <p class="en"><i>07</i>PROFILE</p>
+ <h2><u>自己紹介</u></h2>
+ <div class="me">
+  <div class="pic"><img src="profile.jpg" width="800" height="1000" alt="竹内 翼の写真" loading="lazy"></div>
+  <div>
+   <p class="nm"><small>株式会社RAPPIT 代表・18歳</small>竹内 翼</p>
+   <p class="sch">甲陽学院高等学校 3年</p>
+    <p class="hand nt">↑ 現役の高校生です</p>
+   <p class="tx">13歳で起業し、16歳で事業を譲渡しました。今は自分の会社を経営しながら、150人規模の会社のマーケを代行しています。自分で請け負っているマーケの制作を、AIで自動化してきました。その仕組みを、マーケ会社に入れています。</p>
+   <dl class="tl">
+    <div class="box"><dt>13<small>歳</small></dt><dd>起業</dd></div>
+    <div class="box"><dt>14<small>歳</small></dt><dd>NFTプロジェクトで、7,600万円の取引</dd></div>
+    <div class="box"><dt>16<small>歳</small></dt><dd>事業を譲渡</dd></div>
+    <div class="box"><dt>17<small>歳</small></dt><dd>個人のInstagramを、2か月で2.8万人に</dd></div>
+    <div class="box"><dt>18<small>歳</small></dt><dd>150人規模の会社のマーケを代行</dd></div>
+   </dl>
+  </div>
+ </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+ <p class="en"><i>08</i>FLOW</p>
+ <h2><u>進め方</u></h2>
+ <ol class="flow five"><li class="box"><i>STEP 1</i><h3>無料で相談する</h3><p>オンラインでも、対面でもできます。今の業務と、時間がかかっている作業を伺います。</p></li><li class="box"><i>STEP 2</i><h3>効率化する業務と進め方を立案</h3><p>どの業務から、どのAIで効率化するかを、僕が考えます。</p></li><li class="box"><i>STEP 3</i><h3>ご提案</h3><p>頼むかどうかは、提案を見てから決めてください。見送っても構いません。</p></li><li class="box"><i>STEP 4</i><h3>導入開始</h3><p>仕組みを入れて、社員の方に使い方をお伝えします。</p></li><li class="box"><i>STEP 5</i><h3>定着・改善</h3><p>使われ方を見ながら、効率化する業務を広げます。</p></li></ol>
+</div></section>
+
+<section class="sec p cut"><div class="wrap">
+ <p class="en"><i>09</i>Q&amp;A</p>
+ <h2><u>よくある質問</u></h2>
+ <div class="faq"><details class="box"><summary>18歳で、会社の仕事が分かりますか？</summary><p>はい。150人規模の組織の中で仕事をしてきました。加えて、自分でもeスポーツチームやNFTプロジェクトなど、さまざまな事業を運営しています。</p></details><details class="box"><summary>相談したら、契約しないといけませんか？</summary><p>いいえ。相談では状況を伺うだけで、その場で契約を求めません。提案を見てから、頼むかどうかを決めてください。</p></details><details class="box"><summary>連絡や報告は、どのように行いますか？</summary><p>チャットとオンラインの打ち合わせで行います。報告の頻度は、ご希望に合わせます。</p></details><details class="box"><summary>クライアントの情報は、どのように扱いますか？</summary><p>ご希望があれば、秘密保持の契約を結びます。AIに入れる情報の範囲は、最初にご相談して決めます。</p></details><details class="box"><summary>相談だけでもいいですか？</summary><p>はい。相談は無料です。</p></details><details class="box"><summary>AIに詳しい社員がいなくても頼めますか？</summary><p>はい。仕組みを入れた後、社員の方に使い方をお伝えします。</p></details><details class="box"><summary>マーケの仕事そのものも頼めますか？</summary><p>はい。SNS運用、LP制作、SEO、動画作成なども請け負っています。</p></details><details class="box"><summary>遠方でも頼めますか？</summary><p>はい。オンラインで、全国の会社に対応しています。</p></details><details class="box"><summary>対面でも相談できますか？</summary><p>はい。オンラインだけでなく、対面の打ち合わせや訪問にも対応します。</p></details></div>
+</div></section>
+
+<div class="mq" aria-hidden="true"><div><span>相談は無料</span><span>オンラインでも対面でも</span><span>相談は無料</span><span>オンラインでも対面でも</span></div></div>
+<section class="last" id="talk"><div class="wrap">
+ <h2><span class="nw">まずは、</span><span class="nw">話してみませんか</span></h2>
+ <p>相談は無料です。<span class="nw">オンラインでも、対面でもできます。</span></p>
+ <p class="hand nt c">「18歳と話してみたい」だけでも、大丈夫です</p>
+ <a class="btn" href="https://rappit.co.jp/ai/x/#form">相談を申し込む</a>
+ <p class="also">マーケティングの請負もご相談いただけます。<a href="../imadoki-marke/">マーケのページを見る</a></p>
+</div></section>
+
+<section class="sec"><div class="wrap">
+ <h2><u>会社概要</u></h2>
+ <dl class="corp">
+  <div><dt>会社名</dt><dd>株式会社RAPPIT</dd></div>
+  <div><dt>代表</dt><dd>竹内 翼</dd></div>
+  <div><dt>所在地</dt><dd>兵庫県西宮市高座町5-14</dd></div>
+  <div><dt>ホームページ</dt><dd>rappit.co.jp</dd></div>
+ </dl>
+</div></section>
+
+<footer>© 株式会社RAPPIT</footer>
+<a class="btn sticky" href="#talk">相談する（無料）</a>
+</body>
+</html>
