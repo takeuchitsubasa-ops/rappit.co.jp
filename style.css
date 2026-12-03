@@ -197,14 +197,11 @@ h1,h2,h3{margin:0;font-weight:800;line-height:1.3}
 
 /* 文字：意味のまとまりで折る／本文に字間／マイナスの字間をやめる */
 w-b{display:inline-block}
-body{letter-spacing:.04em;line-break:strict}
+body{line-break:strict}
 p{text-wrap:pretty}
-h1,h2,h3{letter-spacing:0;text-wrap:balance}
-.hero h1,.ttl h2{letter-spacing:0}
+h1,h2,h3{text-wrap:balance}
 
-/* 太さ：極太は最初の一言だけ。見出しは700、白地・黒地の本文は400（赤地の上の文は読みやすさのため700のまま） */
-h2,h3,.btn,.nav,.pts b,.case b,.case small,.tools li,.q small,.q li b,.hon b,.why small,.why b,.why em,.pf .role,.pf .name,.tl b,.tbl dt,.ct .mail,.card .top p,.nums b,.hph figcaption{font-weight:700}
-.sub,.card .body>p,.pts span,.case span,.why span,.pf .txt,.tl li,.q li,.hon p,.doc p,.nums span,.pf .name small{font-weight:400}
+/* 太さと字間は元のまま（12/3 翼さん：フォントは変えない） */
 
 /* 傾き：最初の一言と最後の相談だけに残す */
 .ttl h2,.doc h2,.why li:before{transform:none}
@@ -249,6 +246,6 @@ h2,h3,.btn,.nav,.pts b,.case b,.case small,.tools li,.q small,.q li b,.hon b,.wh
 .tlb{margin-top:32px;font-size:12px;color:var(--mute);font-weight:700}
 .tools{margin-top:4px;gap:0}
 .tools li{border:0;border-radius:0;padding:0;font-size:15px}
-.tools li:not(:last-child):after{content:"／";margin:0 .5em;color:var(--mute);font-weight:400}
+.tools li:not(:last-child):after{content:"／";margin:0 .5em;color:var(--mute)}
 .why span,.pts span,.case span{color:#3D3935}
 .act{margin-top:32px}
