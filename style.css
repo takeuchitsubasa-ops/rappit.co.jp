@@ -249,3 +249,22 @@ h1,h2,h3{text-wrap:balance}
 .tools li:not(:last-child):after{content:"／";margin:0 .5em;color:var(--mute)}
 .why span,.pts span,.case span{color:#3D3935}
 .act{margin-top:32px}
+
+/* 12/3 サービスを3つに・資料請求のフォーム */
+.card .top .tag{display:inline-block;margin-right:12px;font-style:normal;font-size:13px;line-height:1.5;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:4px;padding:1px 10px;vertical-align:middle}
+.doc .in{align-items:flex-start}
+.doc .in>div{flex:1 1 20em;min-width:0}
+.doc .dnote{font-size:13px;color:#D8D4D0}
+.rq{flex:1 1 20em;min-width:0;max-width:30em;background:#fff;color:var(--ink);border:var(--bd);border-radius:14px;box-shadow:7px 7px 0 var(--red);padding:clamp(18px,3vw,28px)}
+.rq label{display:block;font-size:14px;font-weight:800;margin-bottom:14px}
+.rq input,.rq select{display:block;width:100%;margin-top:4px;font:inherit;font-size:16px;font-weight:700;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:8px;padding:10px 12px;min-height:48px}
+.rq .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.rq .btn{width:100%;margin-top:6px;font:inherit;font-weight:800;cursor:pointer}
+.rq .btn:disabled{opacity:.6;cursor:default}
+.rq p{max-width:none}
+.rq .rq-err{margin:0 0 10px;font-size:14px;font-weight:800;color:var(--red)}
+.rq .rq-priv{margin-top:14px;font-size:12px;font-weight:700;color:var(--mute)}
+.rq .rq-priv a{text-decoration:underline;text-underline-offset:3px}
+.rq-done b{display:block;font-size:22px;font-weight:800;line-height:1.4}
+.rq-done p{margin-top:10px;font-weight:700}
+.rq-done:focus{outline:none}
