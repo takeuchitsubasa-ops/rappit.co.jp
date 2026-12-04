@@ -246,6 +246,23 @@ footer{padding:24px 0;text-align:center;font-size:12px;color:var(--mute)}
  .igl{grid-template-columns:1fr 1fr}
  .faq{grid-template-columns:1fr 1fr;align-items:start}
 }
+
+/* 資料請求（12/4） */
+.tolink{display:block;margin-top:10px;text-align:center;font-size:14px;font-weight:800;color:#fff;text-underline-offset:4px}
+#shiryo .sub{max-width:40em}
+.rq{margin-top:26px;max-width:560px;padding:22px 20px 20px;position:relative}
+.rq label{display:block;font-size:14px;font-weight:800;margin-bottom:14px}
+.rq input,.rq select{display:block;width:100%;margin-top:4px;font:inherit;font-size:16px;font-weight:700;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:8px;padding:10px 12px;min-height:48px}
+.rq .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.rq .btn{width:100%;margin-top:8px;font:inherit;font-weight:800;font-size:19px;cursor:pointer}
+.rq .btn:disabled{opacity:.6;cursor:default}
+.rq .rq-err{margin:0 0 10px;font-size:14px;font-weight:800;color:#D3101E}
+.rq .rq-priv{margin-top:14px;font-size:12px;font-weight:700;color:var(--mute)}
+.rq-done b{display:block;font-size:22px;font-weight:800;line-height:1.4}
+.rq-done p{margin-top:10px;font-weight:700;font-size:15px}
+.rq-done:focus{outline:none}
+.rq-done a.btn{text-decoration:none}
+@media(min-width:860px){.tolink{text-align:left;padding-left:120px}}
 </style>
 <link rel="canonical" href="https://rappit.co.jp/imadoki-ai-marke/">
 <link rel="icon" href="../favicon.png">
@@ -271,6 +288,7 @@ footer{padding:24px 0;text-align:center;font-size:12px;color:var(--mute)}
     <p class="hand">↑ 左は、150人規模の会社で1年に減らした金額です</p>
     <a class="btn" href="#talk">相談する</a>
     <small class="free">無料・オンラインでも対面でも</small>
+    <a class="tolink" href="#shiryo">先に資料を見る（無料）</a>
    </div>
    <div class="phw"><div class="seal"><div><i>18</i><small>歳の社長</small></div></div>
     <figure class="ph"><img src="profile.jpg" width="800" height="1000" alt="竹内 翼の写真"><figcaption><small>株式会社RAPPIT 代表・18歳</small><b>竹内 翼</b></figcaption></figure>
@@ -388,6 +406,28 @@ footer{padding:24px 0;text-align:center;font-size:12px;color:var(--mute)}
  <div class="faq"><details class="box"><summary>18歳で、会社の仕事が分かりますか？</summary><p>はい。150人規模の組織の中で仕事をしてきました。加えて、自分でもeスポーツチームやNFTプロジェクトなど、さまざまな事業を運営しています。</p></details><details class="box"><summary>相談したら、契約しないといけませんか？</summary><p>いいえ。相談では状況を伺うだけで、その場で契約を求めません。提案を見てから、頼むかどうかを決めてください。</p></details><details class="box"><summary>連絡や報告は、どのように行いますか？</summary><p>チャットとオンラインの打ち合わせで行います。報告の頻度は、ご希望に合わせます。</p></details><details class="box"><summary>クライアントの情報は、どのように扱いますか？</summary><p>ご希望があれば、秘密保持の契約を結びます。AIに入れる情報の範囲は、最初にご相談して決めます。</p></details><details class="box"><summary>相談だけでもいいですか？</summary><p>はい。相談は無料です。</p></details><details class="box"><summary>AIに詳しい社員がいなくても頼めますか？</summary><p>はい。仕組みを入れた後、社員の方に使い方をお伝えします。</p></details><details class="box"><summary>マーケの仕事そのものも頼めますか？</summary><p>はい。SNS運用、LP制作、SEO、動画作成なども請け負っています。</p></details><details class="box"><summary>遠方でも頼めますか？</summary><p>はい。オンラインで、全国の会社に対応しています。</p></details><details class="box"><summary>対面でも相談できますか？</summary><p>はい。オンラインだけでなく、対面の打ち合わせや訪問にも対応します。</p></details></div>
 </div></section>
 
+<section class="sec y cut" id="shiryo"><div class="wrap">
+ <h2><u>資料請求</u></h2>
+ <p class="sub">ご支援の中身、組織でAIが働ける環境の作り方、2社の事例、対応できるAIツールをまとめた資料です（PDF・14ページ）。送信のあと、すぐにご覧いただけます。</p>
+ <form class="rq box" id="rq" data-src="lp-imadoki-ai-marke" novalidate>
+  <div class="rq-in">
+   <div class="hp" aria-hidden="true"><label>ここには入力しないでください<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+   <label>お名前<input type="text" name="name" required autocomplete="name" placeholder="山田 太郎"></label>
+   <label>メールアドレス<input type="email" name="email" required autocomplete="email" placeholder="example@mail.com"></label>
+   <label>会社名・屋号<input type="text" name="company" required autocomplete="organization" placeholder="株式会社〇〇"></label>
+   <label>従業員数<select name="size" required><option value="" disabled selected>選んでください</option><option>1人（自分だけ）</option><option>2〜10人</option><option>11〜50人</option><option>51〜100人</option><option>101人以上</option></select></label>
+   <p class="rq-err" role="alert" hidden></p>
+   <button class="btn" type="submit">資料を請求する</button>
+   <p class="rq-priv">ご入力いただいた情報は、<a href="https://rappit.co.jp/privacy.html">個人情報の取り扱い</a>に沿って取り扱います。</p>
+  </div>
+  <div class="rq-done" role="status" tabindex="-1" hidden>
+   <b>資料をお送りしました</b>
+   <p>ご請求いただき、ありがとうございます。下のボタンから、すぐにご覧いただけます。同じ資料を、メールでもお送りしました。</p>
+   <a class="btn" href="https://rappit.co.jp/ai/x/rappit-kaisha-shokai.pdf" target="_blank" rel="noopener">資料を開く</a>
+  </div>
+ </form>
+</div></section>
+
 <div class="mq" aria-hidden="true"><div><span>相談は無料</span><span>オンラインでも対面でも</span><span>相談は無料</span><span>オンラインでも対面でも</span></div></div>
 <section class="last" id="talk"><div class="wrap">
  <h2><span class="nw">まずは、</span><span class="nw">話してみませんか</span></h2>
@@ -409,5 +449,27 @@ footer{padding:24px 0;text-align:center;font-size:12px;color:var(--mute)}
 
 <footer>© 株式会社RAPPIT</footer>
 <a class="btn sticky" href="#talk">相談する（無料）</a>
+<script>
+(function(){
+var f=document.getElementById('rq');if(!f)return;
+var EP='https://script.google.com/macros/s/AKfycbwMBu4dDKdsGgq6FczFki-glBZvnC-6FqD1vw2O6gZmeLUw2rY1ELrIjxlli5k77ykzmw/exec';
+var btn=f.querySelector('button'),err=f.querySelector('.rq-err'),box=f.querySelector('.rq-in'),done=f.querySelector('.rq-done');
+var src=f.getAttribute('data-src')||'hp';try{var q=new URLSearchParams(location.search);src=q.get('src')||q.get('utm_content')||q.get('utm_source')||src}catch(e){}
+function val(n){var el=f.querySelector('[name="'+n+'"]');return el?el.value.trim():''}
+function show(m){err.textContent=m;err.hidden=!m}
+f.addEventListener('submit',function(ev){
+  ev.preventDefault();if(btn.disabled)return;
+  var d={kind:f.getAttribute('data-kind')||'資料請求',name:val('name'),email:val('email'),company:val('company'),size:val('size'),message:'',src:src,page:location.pathname,hp:val('website')};
+  var miss=['name','email','company','size'].filter(function(n){return !d[n]})[0];
+  if(miss){show('お名前・メールアドレス・会社名（屋号）・従業員数をご入力ください。');f.querySelector('[name="'+miss+'"]').focus();return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)){show('メールアドレスをご確認ください。');f.querySelector('[name="email"]').focus();return}
+  show('');btn.disabled=true;btn.textContent='送信しています';
+  fetch(EP,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)})
+   .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(!j||!j.ok)throw 0;try{gtag('event','generate_lead',{form_kind:d.kind,page_path:location.pathname})}catch(e){}
+     box.hidden=true;done.hidden=false;done.focus({preventScroll:true});f.scrollIntoView({block:'center'})})
+   .catch(function(){btn.disabled=false;btn.textContent='資料を請求する';show('送信できませんでした。お手数ですが、時間をおいて、もう一度お試しください。')});
+});
+})();
+</script>
 </body>
 </html>
