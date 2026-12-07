@@ -268,3 +268,9 @@ h1,h2,h3{text-wrap:balance}
 .rq-done b{display:block;font-size:22px;font-weight:800;line-height:1.4}
 .rq-done p{margin-top:10px;font-weight:700}
 .rq-done:focus{outline:none}
+
+/* 12/7 無料相談のページ（soudan.html） */
+.rq textarea{display:block;width:100%;margin-top:4px;font:inherit;font-size:16px;font-weight:700;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:8px;padding:10px 12px;min-height:110px;resize:vertical}
+.rq.wide{flex-basis:100%;max-width:none}
+.rq .cal-frame{display:block;width:100%;height:760px;border:0;margin-top:16px}
+.sd .hand{margin-top:14px}
