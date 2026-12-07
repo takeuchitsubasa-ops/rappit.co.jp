@@ -345,3 +345,18 @@ h1,h2,h3{text-wrap:balance}
 .doc .dalt{margin-top:10px;font-size:15px;font-weight:700}
 .doc .dalt a{color:#fff;text-decoration:underline;text-underline-offset:3px;font-weight:800}
 @media(max-width:900px){.hero h1.hl b.sm{font-size:.58em}.hero .cta{margin-bottom:28px}}
+
+/* 12/7 資料請求：AIとマーケを同じ形で選べるようにする */
+.doc .dpick{display:grid;gap:14px;margin-top:22px;max-width:520px}
+.doc .dopt{display:flex;align-items:center;gap:16px;padding:12px 14px;border:2px solid rgba(255,255,255,.4);border-radius:12px;cursor:pointer;position:relative}
+.doc .dopt input{position:absolute;opacity:0;pointer-events:none}
+.doc .dopt img{flex:0 0 132px;width:132px;height:auto;border-radius:6px;border:1px solid #fff;background:#fff}
+.doc .dopt span{display:block;min-width:0;flex:1;padding-right:30px}
+.doc .dopt b{display:block;font-size:18px;font-weight:800;line-height:1.4}
+.doc .dopt small{display:block;margin-top:4px;font-size:13px;font-weight:700;line-height:1.6;color:#D8D4D0}
+.doc .dopt i{display:block;margin-top:4px;font-style:normal;font-size:12px;font-weight:700;color:#D8D4D0}
+.doc .dopt:after{content:"";position:absolute;right:14px;top:50%;width:22px;height:22px;margin-top:-11px;border:2px solid #fff;border-radius:50%;box-sizing:border-box}
+.doc .dopt:has(input:checked){border-color:var(--red);background:rgba(240,35,26,.16);box-shadow:4px 4px 0 var(--red)}
+.doc .dopt:has(input:checked):after{background:var(--red);box-shadow:inset 0 0 0 4px #111}
+.doc .dopt:has(input:focus-visible){outline:3px solid #fff;outline-offset:2px}
+@media(max-width:560px){.doc .dopt img{flex-basis:96px;width:96px}.doc .dopt b{font-size:16px}}

@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&family=Yusei+Magic&display=swap">
-<link rel="stylesheet" href="style.css?v=1207f">
+<link rel="stylesheet" href="style.css?v=1207g">
 <!-- Google タグ（GA4・RAPPIT） -->
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WGKH6LDX"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
@@ -43,7 +43,7 @@
       <p class="lead">株式会社RAPPITは、18歳の社長・竹内翼が、AIの導入とマーケティングを請け負う会社です。新しい手法はまず自分の仕事で試して、使えた物を御社に使います。</p>
       <div class="cta">
         <a class="btn bk" href="soudan.html">無料で相談する</a>
-        <a class="btn wh" href="#shiryo">資料を請求する</a>
+        <a class="btn wh" href="#shiryo" data-doc="ai">資料を請求する</a>
       </div>
     </div>
     <div class="hph">
@@ -112,7 +112,7 @@
           </ul>
           <div class="act">
             <a class="btn" href="imadoki-ai/">イマドキAIをくわしく見る</a>
-            <a class="btn wh" href="#shiryo">資料を請求する</a>
+            <a class="btn wh" href="#shiryo" data-doc="ai">資料を請求する</a>
             <a class="btn wh" href="soudan.html">無料で相談する</a>
           </div>
           <p class="fine">※竹内がAIを導入した会社と、Addnessを導入した会社の実績です。同じ結果を約束するものではありません。</p>
@@ -137,7 +137,7 @@
           </ul>
           <div class="act">
             <a class="btn bk" href="imadoki-marke/">イマドキマーケをくわしく見る</a>
-            <a class="btn wh" href="imadoki-marke/#shiryo">資料を請求する</a>
+            <a class="btn wh" href="#shiryo" data-doc="marke">資料を請求する</a>
             <a class="btn wh" href="soudan.html">無料で相談する</a>
           </div>
           <p class="fine">※お客さまの会社で出した数字です。同じ結果を約束するものではありません。</p>
@@ -150,11 +150,16 @@
 <section class="doc on-dark" id="shiryo">
   <div class="in">
     <div>
-      <h2><w-b>イマドキAIの</w-b><w-b>資料請求</w-b></h2>
-      <p>ご支援の中身、組織でAIが働ける環境の作り方、2社の事例、対応できるAIツールをまとめた資料です。送信のあと、すぐにご覧いただけます。</p>
-      <p class="dnote">PDF・14ページ</p>
-      <p class="dalt">イマドキマーケの資料は、<a href="imadoki-marke/#shiryo">こちらから請求できます</a>。</p>
-      <img class="dcover" src="ai/x/doc-cover.jpg" alt="資料の表紙：AIをフル活用して、事業の成果へ。" width="960" height="540" loading="lazy">
+      <h2>資料請求</h2>
+      <p>ほしい資料を選んでください。送信のあと、すぐにご覧いただけます。</p>
+      <div class="dpick" role="radiogroup" aria-label="請求する資料">
+        <label class="dopt"><input type="radio" name="doc" value="ai" form="rq" checked>
+          <img src="ai/x/doc-cover.jpg" alt="" width="960" height="540" loading="lazy">
+          <span><b>イマドキAIの資料</b><small>ご支援の中身、AIが働ける環境の作り方、2社の事例</small><i>PDF・14ページ</i></span></label>
+        <label class="dopt"><input type="radio" name="doc" value="marke" form="rq">
+          <img src="img/doc-cover-marke.jpg" alt="" width="960" height="540" loading="lazy">
+          <span><b>イマドキマーケの資料</b><small>実際にやっていること、AIでの作り方、事例と実績</small><i>PDF・20ページ</i></span></label>
+      </div>
     </div>
     <form class="rq" id="rq" novalidate>
       <div class="rq-in">
@@ -170,7 +175,7 @@
       <div class="rq-done" role="status" tabindex="-1" hidden>
         <b>資料をお送りしました</b>
         <p>ご請求いただき、ありがとうございます。下のボタンから、すぐにご覧いただけます。同じ資料を、メールでもお送りしました。</p>
-        <div class="act"><a class="btn" href="ai/x/rappit-kaisha-shokai.pdf" target="_blank" rel="noopener">資料を開く</a><a class="btn wh" href="soudan.html">無料で相談する</a></div>
+        <div class="act"><a class="btn" id="rq-open" href="ai/x/rappit-kaisha-shokai.pdf" target="_blank" rel="noopener">資料を開く</a><a class="btn wh" href="soudan.html">無料で相談する</a></div>
       </div>
     </form>
   </div>
@@ -241,6 +246,6 @@
     <small>© 2026 株式会社RAPPIT</small>
   </div>
 </footer>
-<script src="shiryo.js?v=1204"></script>
+<script src="shiryo.js?v=1207"></script>
 </body>
 </html>
