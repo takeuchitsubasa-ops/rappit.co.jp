@@ -274,3 +274,74 @@ h1,h2,h3{text-wrap:balance}
 .rq.wide{flex-basis:100%;max-width:none}
 .rq .cal-frame{display:block;width:100%;height:760px;border:0;margin-top:16px}
 .sd .hand{margin-top:14px}
+
+/* 12/7 最初の一言：目立たせる語（18歳・イマドキ）を大きく、つなぎの言葉を小さく */
+.hero h1.hl{line-height:1.05}
+.hero h1.hl br{display:none}
+.hero h1.hl b.sm{display:block;font-size:.46em;line-height:1.3;letter-spacing:0;margin:.5em 0 .3em}
+.hero h1.hl b.sm:last-child{margin:.45em 0 0}
+.hero h1.hl b.md{font-size:.66em}
+.hero h1.hl span{font-size:1.15em;margin-bottom:0}
+.hero h1.hl span.xl{font-size:1.4em}
+@media(max-width:900px){.hero h1.hl{font-size:9.6vw}.hero h1.hl b.sm{font-size:.5em}}
+
+/* 12/7 全体の大小の見直し：見せたい所（数字・お客さんの得・ボタン）を大きく、説明は読める大きさに */
+.nums .in{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.nums div:first-child{padding-left:0}
+.nums b{font-size:clamp(38px,5.2vw,58px)}
+.nums b i,.nums b u{font-size:.38em}
+.nums span{font-size:14px}
+@media(max-width:560px){.nums div{padding:18px 0}}
+.why small{font-size:14px;color:var(--mute)}
+.why b{font-size:clamp(22px,2.7vw,30px)}
+.why em{font-size:clamp(19px,2.1vw,23px);line-height:1.55}
+.why em w-b{background:linear-gradient(transparent 64%,#FFCFCA 64%)}
+.why span{font-size:15px}
+.pts b{font-size:18px}
+.pts span,.case span{font-size:15px}
+.case b u{white-space:nowrap}
+.case b w-b{white-space:nowrap}
+@media(max-width:560px){.case b{font-size:19px}.case b u{font-size:1.55em}}
+.card .act .btn:first-child{font-size:17px;padding:14px 26px}
+@media(max-width:560px){.card .act{gap:12px}.card .act .btn{flex:1 1 100%}}
+@media(min-width:561px){.hero .cta .btn{font-size:17px;padding:15px 28px}}
+.ct .act .btn{font-size:18px;padding:16px 34px}
+.doc .dcover{display:block;width:100%;max-width:380px;height:auto;margin-top:22px;border:2px solid #fff;border-radius:10px;transform:rotate(-1.5deg);box-shadow:6px 6px 0 var(--red)}
+@media(max-width:560px){.doc .dcover{max-width:300px}}
+
+/* 12/7 サービス：1枚に書く物を絞る（一言・数字2つ・やること3つ・ボタン）。くわしい説明は各サービスのページへ。PCは2枚を横に並べる */
+@media(min-width:900px){.sv{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}}
+.card{display:flex;flex-direction:column}
+.card .body{flex:1;display:flex;flex-direction:column}
+.card .top{flex-direction:column;align-items:flex-start;gap:10px}
+.card .top p{flex:none;font-size:clamp(18px,2vw,22px)}
+.card .body>p.lead{font-size:clamp(17px,1.7vw,19px);font-weight:800;line-height:1.6;max-width:none}
+.card .case{margin-top:24px;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding:20px 0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.card .case small{font-size:12px;line-height:1.5}
+.card .case b{font-size:17px;line-height:1.35;margin-top:6px}
+.card .case b w-b{display:block}
+.card .case b u{font-size:2em;line-height:1.15;margin:0 .02em 0 0}
+@media(max-width:400px){.card .case{grid-template-columns:1fr}}
+.card .pts{display:block;margin-top:22px}
+.card .pts li{border:0;padding:0 0 0 1.5em;position:relative;font-weight:800;font-size:16px;line-height:1.5}
+.card .pts li+li{margin-top:8px}
+.card .pts li:before{content:"";position:absolute;left:.15em;top:.42em;width:.62em;height:.34em;border-left:3px solid var(--red);border-bottom:3px solid var(--red);transform:rotate(-45deg)}
+.card .act{margin-top:auto;padding-top:28px;gap:12px}
+.card .act .btn{flex:1 1 0;padding:12px 10px;font-size:15px;white-space:nowrap}
+.card .act .btn:first-child{flex:1 1 100%;font-size:17px;padding:15px 20px}
+@media(max-width:560px){.card .act .btn{flex:1 1 0}.card .act .btn:first-child{flex:1 1 100%}}
+/* 数字の帯：左右の余白をほかの段とそろえる */
+.nums div{padding-left:24px;padding-right:12px}
+.nums div:first-child{padding-left:0}
+@media(max-width:560px){.nums div,.nums div:first-child{padding-left:0;padding-right:0}}
+
+.nums div.in:first-child{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-top:0;padding-bottom:0;border:0}
+.card .case{display:flex;flex-wrap:wrap;gap:18px 32px}
+.card .case div{flex:0 1 auto}
+.card .pts li w-b{display:inline-block}
+@media(min-width:900px){.card .fine{min-height:3.5em}}
+
+/* 別の目の点検から：マーケの資料への入口／スマホの最初の画面の詰まり */
+.doc .dalt{margin-top:10px;font-size:15px;font-weight:700}
+.doc .dalt a{color:#fff;text-decoration:underline;text-underline-offset:3px;font-weight:800}
+@media(max-width:900px){.hero h1.hl b.sm{font-size:.58em}.hero .cta{margin-bottom:28px}}
