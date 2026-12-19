@@ -50,7 +50,6 @@ i{font-style:normal}
 .btn{display:flex;align-items:center;justify-content:center;min-height:64px;width:100%;padding:14px 12px;border:3px solid var(--ink);border-radius:10px;background:var(--ink);color:#fff;box-shadow:5px 5px 0 var(--green);font:inherit;font-size:18px;font-weight:900;line-height:1.5;text-decoration:none;cursor:pointer}
 .btn:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--green)}
 .minute,.mid small{display:block;text-align:center;font-size:13px;font-weight:700;margin-top:12px}
-.doc-link{display:flex;align-items:center;justify-content:center;min-height:50px;margin-top:14px;border:2px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);font-weight:900;text-decoration:none;font-size:16px}
 
 /* 章の共通 */
 .sec{padding:56px 0;border-bottom:3px solid var(--ink)}
@@ -200,10 +199,6 @@ h2{font-size:clamp(25px,6.6vw,38px)}
 .dn-check svg{width:30px;height:30px;fill:none;stroke:var(--ink);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
 .after .dn-t{font-size:24px;font-weight:900;line-height:1.4;margin:0 0 8px}
 .after .dn-s{font-size:14px;font-weight:700;line-height:1.8;margin:0}
-.dn-doc{display:block;max-width:440px;margin:24px auto 0;color:inherit;text-decoration:none}
-.dn-doc img{width:100%;aspect-ratio:16/9;object-fit:cover;border:2px solid var(--ink);border-radius:6px;box-shadow:5px 5px 0 var(--ink)}
-.dn-doc .btn{margin-top:22px;flex-direction:column;gap:0;min-height:72px}
-.dn-doc .btn small{font-size:11.5px;font-weight:700;opacity:.9}
 .after .dn-mail{font-size:12px;font-weight:500;line-height:1.8;text-align:center;color:#555;margin:14px 0 0}
 .dn-mail b{display:block;color:var(--ink);font-size:13px;word-break:break-all;margin:2px 0 4px}
 .bk{margin:34px -4px 0;padding:26px 20px 24px;background:var(--ink);color:#fff;border-radius:10px;box-shadow:6px 6px 0 var(--green)}
@@ -263,7 +258,7 @@ body{padding-bottom:0;font-size:17px}
 <p class="lead">最先端のAI活用を、御社の仕事に入れます。AIの導入支援／コンサルティングをしています。</p>
 <div class="hero-who"><img src="profile.jpg" width="800" height="1000" alt="竹内翼"><div class="who"><small class="en">TSUBASA TAKEUCHI</small><b>竹内 翼</b></div></div>
 <ul class="band"><li><span class="en">150</span><span class="g">人規模</span>の会社にAIを導入</li><li><span class="g">1社で</span>外注費を<span class="g">年間で約</span><span class="en">6,000</span><span class="g">万円</span>削減</li><li><span class="en">365</span><span class="g">日</span>、AIを使っている</li></ul>
-<div class="hero-action"><a class="btn" href="#form" data-want="talk"><span id="hero-cta">無料で相談を申し込む</span></a><small class="minute">無料・オンライン1時間／入力は1分</small><a class="doc-link" href="#form" data-want="doc">まず資料を請求する →</a></div>
+<div class="hero-action"><a class="btn" href="#form" data-want="talk"><span id="hero-cta">無料で相談を申し込む</span></a><small class="minute">無料・オンライン1時間／入力は1分</small></div>
 </div></header>
 <main>
 <section class="sec mint"><div class="wrap"><div class="lab"><i class="en">01</i>SERVICE</div><h2>ご支援すること</h2><p class="subl">ツールを渡して終わりにしません。御社に入って、最後まで一緒に進めます。</p>
@@ -341,11 +336,10 @@ body{padding-bottom:0;font-size:17px}
 <p class="sns"><a href="https://www.youtube.com/@tsubasaaiwork" target="_blank" rel="noopener">YouTube</a><a href="https://x.com/tsubasarec" target="_blank" rel="noopener">X</a></p>
 </div></section>
 
-<section class="cta" id="form"><div class="wrap"><div class="cta-in"><h2 id="form-title">無料相談・資料請求</h2>
+<section class="cta" id="form"><div class="wrap"><div class="cta-in"><h2 id="form-title">無料相談</h2>
 <p class="cta-lead">御社は、どこから始めるか。1時間で一緒に整理します。準備は要りません。相談だけで終わっても、料金はかかりません。</p>
   <form class="form" novalidate>
     <div class="before">
-      <div class="want" role="group" aria-label="ご希望"><button type="button" class="wt" data-want="talk" aria-pressed="true"><span id="wt-talk">無料で相談する</span><small id="wt-talk-sub">オンライン1時間</small></button><button type="button" class="wt" data-want="doc" aria-pressed="false">資料を請求する<small>すぐ読めます</small></button></div>
       <div class="hp" aria-hidden="true"><label>ここには入力しないでください<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
       <div class="f"><label for="f-name">お名前<span class="req">必須</span></label><input type="text" name="name" id="f-name" required autocomplete="name" placeholder="山田 太郎"></div>
       <div class="f"><label for="f-email">メールアドレス<span class="req">必須</span></label><input type="email" name="email" id="f-email" required autocomplete="email" placeholder="example@mail.com"></div>
@@ -365,49 +359,27 @@ body{padding-bottom:0;font-size:17px}
 <a class="sticky" id="sticky" href="#form" data-want="talk" hidden><span id="sticky-cta">無料で相談を申し込む</span></a>
 
 <script>
-var CFG = {"endpoint": "https://script.google.com/macros/s/AKfycbwMBu4dDKdsGgq6FczFki-glBZvnC-6FqD1vw2O6gZmeLUw2rY1ELrIjxlli5k77ykzmw/exec", "booking_url": "https://calendar.google.com/calendar/appointments/schedules/AcZssZ22UInD1GLLEt0wSn90bUMRkBfsKuHQ0HTt7bIdy24QhfE3XTHQ6lD46czwwAEPf--35vl9U_lY?gv=true", "remaining": null, "full": false, "doc_url": "rappit-kaisha-shokai.pdf"};
+var CFG = {"endpoint": "https://script.google.com/macros/s/AKfycbwMBu4dDKdsGgq6FczFki-glBZvnC-6FqD1vw2O6gZmeLUw2rY1ELrIjxlli5k77ykzmw/exec", "booking_url": "https://calendar.google.com/calendar/appointments/schedules/AcZssZ22UInD1GLLEt0wSn90bUMRkBfsKuHQ0HTt7bIdy24QhfE3XTHQ6lD46czwwAEPf--35vl9U_lY?gv=true", "remaining": null, "full": false};
 (function(){
 var f=document.querySelector('form.form');if(!f)return;
 var btn=document.getElementById('send'),err=f.querySelector('.f-err'),cal=document.getElementById('cal'),done=f.querySelector('.cal-done');
 var last=null,src='x';try{var q=new URLSearchParams(location.search);src=q.get('src')||q.get('v')||q.get('utm_content')||q.get('utm_source')||'x'}catch(e){}
 
-if(CFG.full){['hero-cta','send','wt-talk','sticky-cta'].forEach(function(id){var el=document.getElementById(id);if(el)el.textContent='予約待ちに登録する'});document.getElementById('form-title').textContent='予約待ち・資料請求';document.getElementById('wt-talk-sub').textContent='枠が空いたらお知らせ';}
-var mode='talk';
-function setMode(m){mode=m;f.setAttribute('data-mode',m);[].forEach.call(f.querySelectorAll('.wt'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-want')===m?'true':'false')});
- document.getElementById('message-field').hidden=m==='doc';
- var ph=CFG.full&&m==='talk';document.getElementById('phone-field').hidden=!ph;document.getElementById('f-phone').disabled=!ph;
- btn.textContent=m==='doc'?'資料を請求する':(CFG.full?'予約待ちに登録する':'無料で相談を申し込む');
- var bn=document.getElementById('booking-note');bn.hidden=CFG.full&&m==='talk';bn.innerHTML=m==='doc'?'送ったあとに、資料をすぐにご覧いただけます。<br>無料相談の予約も、そのまま続けてできます。<br>':'送ったあとに、相談の日時を選べます。<br>';show('')}
-[].forEach.call(document.querySelectorAll('[data-want]'),function(a){a.addEventListener('click',function(){if(f.getAttribute('data-step')!=='cal')setMode(a.getAttribute('data-want'))})});
+if(CFG.full){['hero-cta','send','sticky-cta'].forEach(function(id){var el=document.getElementById(id);if(el)el.textContent='予約待ちに登録する'});document.getElementById('form-title').textContent='予約待ち';document.getElementById('phone-field').hidden=false;document.getElementById('f-phone').disabled=false;document.getElementById('booking-note').hidden=true;}
 function show(m){err.textContent=m;err.hidden=!m}
 function val(n){var el=f.querySelector('[name="'+n+'"]');return el?el.value.trim():''}
 function esc(t){return String(t||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function bookAfter(){var b=document.getElementById('book-after');if(!b)return;b.addEventListener('click',function(){
-  var box=document.getElementById('doc-next');var d={};for(var k in last)d[k]=last[k];d.kind=CFG.full?'予約待ち':'無料相談';d.message='（資料請求のあとに申し込み）';
-  if(CFG.endpoint)fetch(CFG.endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok){try{gtag('event','generate_lead',{form_kind:d.kind,page_path:location.pathname})}catch(e){}}}).catch(function(){});
-  if(CFG.full||!CFG.booking_url){box.innerHTML='<span class="bk-eye">ご登録ありがとうございます</span><p class="bk-t">'+(CFG.full?'枠が空き次第、<br>メールでお知らせします':'ご相談の日時は、<br>メールでご連絡いたします')+'</p>';return}
-  box.innerHTML='<span class="bk-eye">無料相談</span><p class="bk-t">ご希望の日時を<br>お選びください</p>';var i=document.createElement('iframe');i.src=CFG.booking_url;i.title='相談の日時を選ぶ';i.className='cal-frame';box.appendChild(i);box.scrollIntoView({block:'start',behavior:'smooth'});
-})}
 function finish(){
-  if(mode==='doc'){done.innerHTML='';cal.innerHTML=
-   '<div class="dn-head"><span class="dn-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><p class="dn-t">資料をお送りしました</p><p class="dn-s">ご請求いただき、ありがとうございます。<br><span class="nw">下のボタンから、すぐにご覧いただけます。</span></p></div>'
-  +'<a class="dn-doc" href="'+CFG.doc_url+'" target="_blank" rel="noopener"><img src="doc-cover.jpg" width="960" height="540" alt="資料の表紙：AIをフル活用して、事業の成果へ。"><span class="btn">資料を開く<small>PDF・14ページ</small></span></a>'
-  +'<p class="dn-mail">同じ資料を、メールでもお送りしました<b>'+esc(last.email)+'</b><span class="nw">届かない場合は、</span><span class="nw">迷惑メールのフォルダも</span><span class="nw">ご確認ください。</span></p>'
-  +'<div class="bk" id="doc-next"><span class="bk-eye">'+(CFG.full?'無料相談は満席です':'つづけて、無料相談')+'</span>'
-  +'<p class="bk-t">'+(CFG.full?'予約待ちに登録すると、<br>枠が空き次第お知らせします':'資料を読んで気になったら、<br>そのまま予約できます')+'</p>'
-  +'<div class="bk-who"><img src="profile.jpg" width="56" height="56" alt=""><div><b>竹内翼が、直接お話しします</b><span>無料・オンラインで1時間</span></div></div>'
-  +'<button type="button" class="btn" id="book-after">'+(CFG.full?'予約待ちに登録する':'無料相談の日時を選ぶ')+'</button></div>';
-  bookAfter()}
-  else if(CFG.full){done.textContent='ご登録ありがとうございます。枠が空き次第、メールでお知らせします。'}
+  if(CFG.full){done.textContent='ご登録ありがとうございます。枠が空き次第、メールでお知らせします。'}
   else if(CFG.booking_url){done.innerHTML='この度はお申し込みいただき、誠にありがとうございます。<br>続けて、ご希望の日時をお選びください。';var i=document.createElement('iframe');i.src=CFG.booking_url;i.title='相談の日時を選ぶ';i.className='cal-frame';cal.appendChild(i)}
   else{done.innerHTML='この度はお申し込みいただき、誠にありがとうございます。<br>ご相談の日時は、メールでご連絡いたします。'}
   f.setAttribute('data-step','cal');f.querySelector('.after').focus({preventScroll:true});f.scrollIntoView({block:'start'});
 }
 f.addEventListener('submit',function(ev){
   ev.preventDefault();if(btn.disabled)return;
-  var d={kind:mode==='doc'?'資料請求':(CFG.full?'予約待ち':'無料相談'),name:val('name'),email:val('email'),company:val('company'),size:val('size'),message:mode==='doc'?'':val('message'),src:src,page:location.pathname,hp:val('website')};
+  var d={kind:CFG.full?'予約待ち':'無料相談',name:val('name'),email:val('email'),company:val('company'),size:val('size'),message:val('message'),src:src,page:location.pathname,hp:val('website')};
   last=d;
-  if(mode==='talk'&&CFG.full&&val('phone'))d.message+=(d.message?'\n':'')+'電話：'+val('phone');
+  if(CFG.full&&val('phone'))d.message+=(d.message?'\n':'')+'電話：'+val('phone');
   var miss=['name','email','company','size'].filter(function(n){return !d[n]})[0];
   if(miss){show('お名前・メールアドレス・会社名（屋号）・従業員数をご入力ください。');f.querySelector('[name="'+miss+'"]').focus();return}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)){show('メールアドレスをご確認ください。');f.querySelector('[name="email"]').focus();return}
@@ -417,7 +389,6 @@ f.addEventListener('submit',function(ev){
    .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(!j||!j.ok)throw 0;try{gtag('event','generate_lead',{form_kind:d.kind||'',page_path:location.pathname})}catch(e){}finish()})
    .catch(function(){btn.disabled=false;btn.classList.remove('sending');show('送信できませんでした。お手数ですが、時間をおいて、もう一度お試しください。')});
 });
-setMode('talk');
 })();
 (function(){var st=document.getElementById("sticky");var seen={};var io=new IntersectionObserver(function(es){es.forEach(function(e){seen[e.target.id]=e.isIntersecting});st.hidden=!!(seen.hero||seen.form)});io.observe(document.getElementById("hero"));io.observe(document.getElementById("form"));})();
 
