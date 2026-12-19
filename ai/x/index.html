@@ -155,6 +155,7 @@ h2{font-size:clamp(25px,6.6vw,38px)}
 .who-p{margin-top:18px;font-size:15.5px}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
 .stats div{border:2px solid var(--green);border-radius:12px;padding:10px 12px 12px}
+.stats div:last-child:nth-child(odd){grid-column:1/-1}
 .stats b{display:block;font-size:17px;font-weight:900;color:var(--green);line-height:1.3}
 .stats .en{font-size:30px;margin:0 2px}
 .stats p{font-size:12px;line-height:1.6;color:#e4e4e4;margin-top:4px}
@@ -232,7 +233,8 @@ body{padding-bottom:0;font-size:17px}
 .works{grid-template-columns:repeat(3,minmax(0,1fr))}
 .tools img,.tools .etc b{width:64px;height:64px}
 .tools figcaption{font-size:13px}
-.stats{grid-template-columns:repeat(4,1fr)}
+.stats{grid-template-columns:repeat(3,1fr)}
+.stats div:last-child:nth-child(odd){grid-column:auto}
 .form{padding:34px}
 .sticky{left:auto;right:24px;bottom:24px;width:340px}
 }
@@ -257,7 +259,7 @@ body{padding-bottom:0;font-size:17px}
 <h1>AIをフル活用して、<br><em>事業の成果</em>へ。</h1>
 <p class="lead">最先端のAI活用を、御社の仕事に入れます。AIの導入支援／コンサルティングをしています。</p>
 <div class="hero-who"><img src="profile.jpg" width="800" height="1000" alt="竹内翼"><div class="who"><small class="en">TSUBASA TAKEUCHI</small><b>竹内 翼</b></div></div>
-<ul class="band"><li><span class="en">150</span><span class="g">人規模</span>の会社にAIを導入</li><li><span class="g">1社で</span>外注費を<span class="g">年間で約</span><span class="en">6,000</span><span class="g">万円</span>削減</li><li><span class="en">365</span><span class="g">日</span>、AIを使っている</li></ul>
+<ul class="band"><li><span class="en">150</span><span class="g">人規模</span>の会社にAIを導入</li><li><span class="en">365</span><span class="g">日</span>、AIを使っている</li></ul>
 <div class="hero-action"><a class="btn" href="#form" data-want="talk"><span id="hero-cta">無料で相談を申し込む</span></a><small class="minute">無料・オンライン1時間／入力は1分</small></div>
 </div></header>
 <main>
@@ -290,7 +292,7 @@ body{padding-bottom:0;font-size:17px}
 
 <section class="sec case"><div class="wrap"><div class="lab"><i class="en">06</i>CASE</div><h2>事例：スクール事業の会社（150人規模）</h2><p class="subl">スクール事業を運営し、AIのプロダクトも開発している、150人規模の会社です。竹内が、人事としてAIを導入しました。</p>
 <div class="ba"><b>営業</b><p class="bf"><i>導入前</i>商談の準備と資料づくりを、人が行っていた</p><p class="af"><i>導入後</i>AIが相談の予約を拾い、相手の会社を調べ、提案の資料まで作る</p></div><div class="ba"><b>広告運用</b><p class="bf"><i>導入前</i>人が運用していた</p><p class="af"><i>導入後</i>運用の担当者は0人。人は目標と予算を決め、AIが配信と調整まで行う</p></div><div class="ba"><b>動画・記事・広告バナー</b><p class="bf"><i>導入前</i>人の手で1本ずつ作り、外注費がかかっていた</p><p class="af"><i>導入後</i>AIが作り、人は仕上がりを確かめる</p></div><div class="ba"><b>受講生の質問への返信</b><p class="bf"><i>導入前</i>人が1件ずつ返信していた</p><p class="af"><i>導入後</i>AIが自動で返信する。届いた質問は、講座の改善にも使う</p></div>
-<div class="result"><span>会社の結果</span><b>外注費を、年間<em>約6,000万円</em>削減</b><p>AIに任せた仕事：お客様の質問への自動返信／問い合わせ対応／動画作成／記事作成／広告バナー作成／SNS運用</p></div>
+<div class="result"><span>AIに任せた仕事</span><p>お客様の質問への自動返信／問い合わせ対応／動画作成／記事作成／広告バナー作成／SNS運用</p></div>
 <h3 class="flow-h">仕事の流れの、導入前と導入後</h3>
 <p class="legend"><span class="ai">AI</span>緑がAIの仕事<span class="h">人</span>白が人の仕事</p>
 <div class="flow"><h4>営業</h4><div class="flow-in"><div class="col"><span class="cap">導入前</span><ol><li class="h">人が予約を確かめ、カレンダーに入れる</li><li class="h">人が相手の会社を調べる</li><li class="h">商談でヒアリングする</li><li class="h">人が提案の資料を作る</li><li class="h">人が送る</li></ol></div><div class="col aft"><span class="cap">導入後</span><ol><li class="ai"><i>AI</i>相談の予約を拾い、カレンダーに入れる</li><li class="ai"><i>AI</i>担当を割り振り、相手の会社を調べる</li><li class="h"><i>人</i>商談でヒアリングする</li><li class="ai"><i>AI</i>提案の資料と導入の資料を作る</li><li class="ai"><i>AI</i>お客様へ送る</li></ol></div></div></div><div class="flow"><h4>動画作成</h4><div class="flow-in"><div class="col"><span class="cap">導入前</span><ol><li class="h">撮影する</li><li class="h">人が、フィラーと無音をカットする</li><li class="h">人が、字幕とテロップを入れる</li><li class="h">人が、効果音と画像を入れる</li><li class="h">確かめて、公開する</li></ol></div><div class="col aft"><span class="cap">導入後</span><ol><li class="h"><i>人</i>撮影する</li><li class="ai"><i>AI</i>フィラーと無音をカットする</li><li class="ai"><i>AI</i>字幕とテロップを入れる</li><li class="ai"><i>AI</i>効果音と画像を入れる</li><li class="h"><i>人</i>確かめて、公開する</li></ol></div></div></div><div class="flow"><h4>広告運用</h4><div class="flow-in"><div class="col"><span class="cap">導入前</span><ol><li class="h">目標と予算を決める</li><li class="h">人が訴求を考える</li><li class="h">人がバナーを作る</li><li class="h">人が配信と調整を行う</li><li class="h">人が結果をまとめる</li></ol></div><div class="col aft"><span class="cap">導入後</span><ol><li class="h"><i>人</i>目標と予算を決める</li><li class="ai"><i>AI</i>訴求の案を出す</li><li class="ai"><i>AI</i>バナーの画像を作る</li><li class="ai"><i>AI</i>配信と調整を行う</li><li class="ai"><i>AI</i>結果をまとめ、次の案を出す</li></ol></div></div></div><div class="flow"><h4>マネジメント</h4><div class="flow-in"><div class="col"><span class="cap">導入前</span><ol><li class="h">メンバーが仕事を進める</li><li class="h">進み具合を、報告にまとめる</li><li class="h">上司が聞いて回り、状況を集める</li><li class="h">会議で認識を合わせる</li><li class="h">上司が判断する</li></ol></div><div class="col aft"><span class="cap">導入後</span><ol><li class="h"><i>人</i>メンバーが仕事を進める</li><li class="ai"><i>AI</i>進み具合と決めたことを記録する</li><li class="ai"><i>AI</i>誰が何をやっているかが、全部見える</li><li class="h"><i>人</i>上司が見て、判断する</li></ol></div></div></div>
@@ -321,7 +323,6 @@ body{padding-bottom:0;font-size:17px}
 <p class="who-p">年商20億のAIベンチャーで、AIのプロダクトの運営に関わりながら、AIの導入支援／コンサルティングをしています。AIを仕事にどう活かすかを、毎日自分で試しています。</p>
 <div class="stats">
 <div><b><span class="en">150</span>人規模</b><p>人事として、AIを導入した会社</p></div>
-<div><b>約<span class="en">6,000</span>万円</b><p>AIの導入で削減した外注費（1社・年間）</p></div>
 <div><b><span class="en">20</span>億円</b><p>運営に関わるAIベンチャーの年商</p></div>
 <div><b><span class="en">365</span>日</b><p>毎日AIを使っている。外出中もスマホから</p></div>
 </div>
@@ -329,7 +330,7 @@ body{padding-bottom:0;font-size:17px}
 <li><i>事業</i>NFTのプロジェクトを立ち上げ、取引1.5億円</li>
 <li><i>事業</i>プロeスポーツチームと会社を立ち上げ、事業を譲渡</li>
 <li><i>事業</i>ほかにも、いくつもの事業を立ち上げる</li>
-<li><i>人事</i>150人規模の会社にAIを導入し、1社で年間約6,000万円の外注費を削減</li>
+<li><i>人事</i>150人規模の会社にAIを導入</li>
 <li><i>今</i>AIのプロダクトの運営に関わりながら、AIの導入支援／コンサルティング</li>
 </ul>
 <p class="note">※竹内個人の経歴です。同じ結果を約束するものではありません。</p>
